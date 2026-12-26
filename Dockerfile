@@ -1,6 +1,6 @@
 # The PC/SC client must match the host's pcscd generation: trixie (2.x) here; release 1.x is bookworm (1.9)
 # Build stage: compile pyscard (needs swig and the PC/SC headers) into wheels
-FROM python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f AS build
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS build
 RUN apt-get update \
     && apt-get install -y --no-install-recommends gcc libc6-dev libpcsclite-dev swig \
     && rm -rf /var/lib/apt/lists/*
@@ -8,7 +8,7 @@ COPY requirements.txt /tmp/
 RUN pip wheel --no-cache-dir --wheel-dir /wheels -r /tmp/requirements.txt
 
 # Runtime stage: only the PC/SC client library and the wheels
-FROM python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f AS runtime
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS runtime
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libpcsclite1 \
     && rm -rf /var/lib/apt/lists/*
